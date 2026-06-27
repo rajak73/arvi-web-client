@@ -27,7 +27,7 @@
     "healthBenefits": ["Distinct aroma", "Traditional usage", "Suitable for pickles"],
     "usageInfo": "Best for pickles, curries, and regional dishes.",
     "packSizes": ["1L", "5L"],
-    "image": "https://plus.unsplash.com/premium_photo-1664302152996-3221191eb5b2?auto=format&fit=crop&q=80&w=1000"
+    "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=1000"
   },
   {
     "_id": "4",
@@ -37,6 +37,6 @@
     "healthBenefits": ["Light taste", "Good for high-heat cooking", "Balanced cooking oil"],
     "usageInfo": "Best for frying, stir-frying, and everyday meals.",
     "packSizes": ["1L", "5L", "15L Tin"],
-    "image": "https://images.unsplash.com/photo-1615486171448-4fb3eb3f03b5?auto=format&fit=crop&q=80&w=1000"
+    "image": "https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?auto=format&fit=crop&q=80&w=1000"
   }
 ]
