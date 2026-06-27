@@ -17,11 +17,11 @@ const Products = ({ products }) => {
     const searchText = search.toLowerCase();
 
     const matchesSearch =
-      product.name?.toLowerCase().includes(searchText) ||
-      product.category?.toLowerCase().includes(searchText) ||
-      product.description?.toLowerCase().includes(searchText) ||
-      product.healthBenefits?.join(" ").toLowerCase().includes(searchText) ||
-      product.packSizes?.join(" ").toLowerCase().includes(searchText);
+      (product.name || "").toLowerCase().includes(searchText) ||
+      (product.category || "").toLowerCase().includes(searchText) ||
+      (product.description || "").toLowerCase().includes(searchText) ||
+      (product.healthBenefits ? product.healthBenefits.join(" ") : "").toLowerCase().includes(searchText) ||
+      (product.packSizes ? product.packSizes.join(" ") : "").toLowerCase().includes(searchText);
 
     return matchesCategory && matchesSearch;
   });
