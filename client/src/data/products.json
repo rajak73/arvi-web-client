@@ -7,7 +7,7 @@
     "healthBenefits": ["Rich in Vitamin E", "Light texture", "Good for daily cooking"],
     "usageInfo": "Best for frying, sautéing, and regular home cooking.",
     "packSizes": ["1L", "2L", "5L", "15L Tin"],
-    "image": "https://images.unsplash.com/photo-1474625121024-7595bfbc57ac?auto=format&fit=crop&q=80&w=1000"
+    "image": "/images/sunflower.png"
   },
   {
     "_id": "2",
@@ -17,7 +17,7 @@
     "healthBenefits": ["Good flavor", "Suitable for Indian cooking", "Naturally aromatic"],
     "usageInfo": "Best for deep frying, curries, and traditional recipes.",
     "packSizes": ["1L", "5L", "15L Tin"],
-    "image": "https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?auto=format&fit=crop&q=80&w=1000"
+    "image": "/images/groundnut.png"
   },
   {
     "_id": "3",
@@ -27,7 +27,7 @@
     "healthBenefits": ["Distinct aroma", "Traditional usage", "Suitable for pickles"],
     "usageInfo": "Best for pickles, curries, and regional dishes.",
     "packSizes": ["1L", "5L"],
-    "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=1000"
+    "image": "/images/mustard.png"
   },
   {
     "_id": "4",
@@ -37,6 +37,6 @@
     "healthBenefits": ["Light taste", "Good for high-heat cooking", "Balanced cooking oil"],
     "usageInfo": "Best for frying, stir-frying, and everyday meals.",
     "packSizes": ["1L", "5L", "15L Tin"],
-    "image": "https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?auto=format&fit=crop&q=80&w=1000"
+    "image": "/images/ricebran.png"
   }
 ]
