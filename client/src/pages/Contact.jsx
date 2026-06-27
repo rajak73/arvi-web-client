@@ -43,14 +43,8 @@ const Contact = ({ settings, products }) => {
     setError("");
 
     const apiUrl = import.meta.env.VITE_ARVIOPS_API_URL;
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
     let dbSuccess = false;
-    let emailSuccess = false;
 
-    // 1. Try saving to ArviOps API
     if (apiUrl) {
       try {
         const res = await fetch(`${apiUrl}/inquiries`, {
@@ -70,28 +64,8 @@ const Contact = ({ settings, products }) => {
       console.warn("VITE_ARVIOPS_API_URL is not configured.");
     }
 
-    // 2. Try sending EmailJS notification if configured
-    if (serviceId && templateId && publicKey) {
-      try {
-        await emailjs.send(serviceId, templateId, form, publicKey);
-        emailSuccess = true;
-      } catch (err) {
-        console.error("Failed to send EmailJS notification:", err);
-      }
-    } else {
-      console.warn("EmailJS is not fully configured.");
-    }
-
-    // 3. Evaluate results
-    if (dbSuccess && emailSuccess) {
+    if (dbSuccess) {
       setSuccess("Thank you! Your inquiry has been submitted. Our team will contact you soon.");
-      setForm({ name: "", phone: "", productInterest: "", quantityRequired: "", message: "" });
-    } else if (dbSuccess && !emailSuccess) {
-      setSuccess("Thank you! Your inquiry has been submitted. Our team will contact you soon.");
-      console.log("Inquiry saved. Email notification failed or not configured.");
-      setForm({ name: "", phone: "", productInterest: "", quantityRequired: "", message: "" });
-    } else if (!dbSuccess && emailSuccess) {
-      setSuccess("Your inquiry was sent by email, but could not be saved in our system. Our team has still been notified.");
       setForm({ name: "", phone: "", productInterest: "", quantityRequired: "", message: "" });
     } else {
       setError("Sorry, we could not submit your inquiry. Please try again or contact us directly.");
