@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "1",
+    "name": "Sunflower Oil",
+    "category": "Refined Oil",
+    "description": "Light and versatile cooking oil suitable for everyday cooking.",
+    "healthBenefits": ["Rich in Vitamin E", "Light texture", "Good for daily cooking"],
+    "usageInfo": "Best for frying, sautéing, and regular home cooking.",
+    "packSizes": ["1L", "2L", "5L", "15L Tin"],
+    "image": "https://placehold.co/600x400?text=Sunflower+Oil"
+  },
+  {
+    "_id": "2",
+    "name": "Groundnut Oil",
+    "category": "Cooking Oil",
+    "description": "Traditional cooking oil known for rich aroma and taste.",
+    "healthBenefits": ["Good flavor", "Suitable for Indian cooking", "Naturally aromatic"],
+    "usageInfo": "Best for deep frying, curries, and traditional recipes.",
+    "packSizes": ["1L", "5L", "15L Tin"],
+    "image": "https://placehold.co/600x400?text=Groundnut+Oil"
+  },
+  {
+    "_id": "3",
+    "name": "Mustard Oil",
+    "category": "Cooking Oil",
+    "description": "Strong flavored oil commonly used in Indian kitchens.",
+    "healthBenefits": ["Distinct aroma", "Traditional usage", "Suitable for pickles"],
+    "usageInfo": "Best for pickles, curries, and regional dishes.",
+    "packSizes": ["1L", "5L"],
+    "image": "https://placehold.co/600x400?text=Mustard+Oil"
+  },
+  {
+    "_id": "4",
+    "name": "Rice Bran Oil",
+    "category": "Refined Oil",
+    "description": "A mild cooking oil suitable for modern healthy cooking.",
+    "healthBenefits": ["Light taste", "Good for high-heat cooking", "Balanced cooking oil"],
+    "usageInfo": "Best for frying, stir-frying, and everyday meals.",
+    "packSizes": ["1L", "5L", "15L Tin"],
+    "image": "https://placehold.co/600x400?text=Rice+Bran+Oil"
+  }
+]

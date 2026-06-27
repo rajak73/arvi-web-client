@@ -32,14 +32,6 @@ const PageSEO = ({ settings, products }) => {
       description:
         "Submit product inquiry for edible oil supply, bulk quantity, retail, and distributor requirements.",
     },
-    "/admin/login": {
-      title: `Admin Login | ${companyName}`,
-      description: "Admin login for ArviWeb content management.",
-    },
-    "/admin/dashboard": {
-      title: `Admin Dashboard | ${companyName}`,
-      description: "Manage products, settings, and inquiries for ArviWeb.",
-    },
   };
 
   let currentSEO = seoMap[location.pathname];
@@ -55,27 +47,6 @@ const PageSEO = ({ settings, products }) => {
       description: product
         ? `${product.name}: ${product.description}`
         : "View edible oil product details, health benefits, usage, and pack sizes.",
-    };
-  }
-
-  if (location.pathname.startsWith("/admin/dashboard/products")) {
-    currentSEO = {
-      title: `Manage Products | ${companyName}`,
-      description: "Add, edit, and delete edible oil products.",
-    };
-  }
-
-  if (location.pathname.startsWith("/admin/dashboard/settings")) {
-    currentSEO = {
-      title: `Website Settings | ${companyName}`,
-      description: "Update logo, brand colors, contact details, and website content.",
-    };
-  }
-
-  if (location.pathname.startsWith("/admin/dashboard/inquiries")) {
-    currentSEO = {
-      title: `Customer Inquiries | ${companyName}`,
-      description: "View and manage customer and distributor inquiries.",
     };
   }
 

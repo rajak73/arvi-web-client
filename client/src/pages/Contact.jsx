@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
-import API from "../api/api";
+import emailjs from '@emailjs/browser';
 
 const Contact = ({ settings, products }) => {
   const [searchParams] = useSearchParams();
@@ -42,22 +42,62 @@ const Contact = ({ settings, products }) => {
     setSuccess("");
     setError("");
 
-    try {
-      await API.post("/inquiries", form);
+    const apiUrl = import.meta.env.VITE_ARVIOPS_API_URL;
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-      setSuccess("Inquiry submitted successfully. Our team will contact you soon.");
-      setForm({
-        name: "",
-        phone: "",
-        productInterest: "",
-        quantityRequired: "",
-        message: "",
-      });
-    } catch (err) {
-      setError(err.response?.data?.message || "Failed to submit inquiry.");
-    } finally {
-      setLoading(false);
+    let dbSuccess = false;
+    let emailSuccess = false;
+
+    // 1. Try saving to ArviOps API
+    if (apiUrl) {
+      try {
+        const res = await fetch(`${apiUrl}/inquiries`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(form)
+        });
+        if (res.ok) {
+          dbSuccess = true;
+        } else {
+          console.error("ArviOps API returned an error:", await res.text());
+        }
+      } catch (err) {
+        console.error("Failed to connect to ArviOps API:", err);
+      }
+    } else {
+      console.warn("VITE_ARVIOPS_API_URL is not configured.");
     }
+
+    // 2. Try sending EmailJS notification if configured
+    if (serviceId && templateId && publicKey) {
+      try {
+        await emailjs.send(serviceId, templateId, form, publicKey);
+        emailSuccess = true;
+      } catch (err) {
+        console.error("Failed to send EmailJS notification:", err);
+      }
+    } else {
+      console.warn("EmailJS is not fully configured.");
+    }
+
+    // 3. Evaluate results
+    if (dbSuccess && emailSuccess) {
+      setSuccess("Thank you! Your inquiry has been submitted. Our team will contact you soon.");
+      setForm({ name: "", phone: "", productInterest: "", quantityRequired: "", message: "" });
+    } else if (dbSuccess && !emailSuccess) {
+      setSuccess("Thank you! Your inquiry has been submitted. Our team will contact you soon.");
+      console.log("Inquiry saved. Email notification failed or not configured.");
+      setForm({ name: "", phone: "", productInterest: "", quantityRequired: "", message: "" });
+    } else if (!dbSuccess && emailSuccess) {
+      setSuccess("Your inquiry was sent by email, but could not be saved in our system. Our team has still been notified.");
+      setForm({ name: "", phone: "", productInterest: "", quantityRequired: "", message: "" });
+    } else {
+      setError("Sorry, we could not submit your inquiry. Please try again or contact us directly.");
+    }
+
+    setLoading(false);
   };
 
   return (

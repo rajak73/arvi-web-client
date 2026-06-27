@@ -22,7 +22,6 @@ const Footer = ({ settings }) => {
             <Link to="/benefits">Benefits</Link>
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
-            <Link to="/admin/login" className="text-green-300 text-sm mt-2 opacity-60 hover:opacity-100">Admin Login</Link>
           </div>
         </div>
 
