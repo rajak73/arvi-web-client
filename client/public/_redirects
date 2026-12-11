@@ -1,0 +1,3 @@
+# Netlify: serve index.html for every route so React Router handles
+# direct visits / refreshes on /products/2, /contact, etc.
+/*    /index.html   200
