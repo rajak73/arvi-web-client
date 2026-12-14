@@ -1,15 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
-import emailjs from '@emailjs/browser';
 
 const Contact = ({ settings, products }) => {
   const [searchParams] = useSearchParams();
+  const productParam = searchParams.get("product");
 
   const [form, setForm] = useState({
     name: "",
     phone: "",
-    productInterest: "",
+    productInterest: productParam || "",
     quantityRequired: "",
     message: "",
   });
@@ -18,16 +18,15 @@ const Contact = ({ settings, products }) => {
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const selectedProduct = searchParams.get("product");
-
-    if (selectedProduct) {
-      setForm((prev) => ({
-        ...prev,
-        productInterest: selectedProduct,
-      }));
+  // Pre-select the product from ?product=... and follow later changes of the
+  // query string (adjusting state during render instead of in an effect).
+  const [lastProductParam, setLastProductParam] = useState(productParam);
+  if (productParam !== lastProductParam) {
+    setLastProductParam(productParam);
+    if (productParam) {
+      setForm((prev) => ({ ...prev, productInterest: productParam }));
     }
-  }, [searchParams]);
+  }
 
   const handleChange = (event) => {
     setForm({

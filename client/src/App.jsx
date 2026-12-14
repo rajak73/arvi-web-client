@@ -10,6 +10,7 @@ import ProductDetail from "./pages/ProductDetail";
 import Benefits from "./pages/Benefits";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 
 import productsData from "./data/products.json";
 import settingsData from "./data/settings.json";
@@ -34,6 +35,7 @@ const App = () => {
           <Route path="/benefits" element={<Benefits products={productsData} />} />
           <Route path="/about" element={<About settings={settingsData} />} />
           <Route path="/contact" element={<Contact settings={settingsData} products={productsData} />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 
