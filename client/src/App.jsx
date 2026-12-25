@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import PageSEO from "./components/PageSEO";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 import Home from "./pages/Home";
 import Products from "./pages/Products";
@@ -40,6 +41,7 @@ const App = () => {
       </main>
 
       <Footer settings={settingsData} />
+      <WhatsAppButton settings={settingsData} />
     </div>
   );
 };
