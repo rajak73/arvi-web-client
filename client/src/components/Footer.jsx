@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, MapPin, MessageCircle } from "lucide-react";
+import { telHref, whatsappHref } from "../utils/contact";
 
 const Footer = ({ settings }) => {
   return (
@@ -28,14 +29,14 @@ const Footer = ({ settings }) => {
         <div>
           <h4 className="font-bold mb-4">Contact</h4>
           <div className="flex flex-col gap-3 text-green-100">
+            <a href={telHref(settings.phone)} className="flex gap-2 hover:text-white">
+              <Phone size={18} /> {settings.phone}
+            </a>
+            <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noreferrer" className="flex gap-2 hover:text-white">
+              <MessageCircle size={18} /> {settings.whatsapp}
+            </a>
             <p className="flex gap-2">
-              <Phone size={18} /> {settings?.phone || "+91 XXXXX XXXXX"}
-            </p>
-            <p className="flex gap-2">
-              <MessageCircle size={18} /> {settings?.whatsapp || "+91 XXXXX XXXXX"}
-            </p>
-            <p className="flex gap-2">
-              <MapPin size={18} /> {settings?.address || "Hyderabad, Telangana"}
+              <MapPin size={18} /> {settings.address}
             </p>
           </div>
         </div>

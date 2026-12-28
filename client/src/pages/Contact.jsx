@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { telHref, whatsappHref } from "../utils/contact";
+
+const inquiryText = (form) =>
+  [
+    `Inquiry from ${form.name} (${form.phone})`,
+    `Product: ${form.productInterest}`,
+    `Quantity: ${form.quantityRequired}`,
+    form.message,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
 const Contact = ({ settings, products }) => {
   const [searchParams] = useSearchParams();
@@ -16,7 +27,7 @@ const Contact = ({ settings, products }) => {
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  const [failed, setFailed] = useState(false);
 
   // Pre-select the product from ?product=... and follow later changes of the
   // query string (adjusting state during render instead of in an effect).
@@ -39,7 +50,7 @@ const Contact = ({ settings, products }) => {
     event.preventDefault();
     setLoading(true);
     setSuccess("");
-    setError("");
+    setFailed(false);
 
     const apiUrl = import.meta.env.VITE_ARVIOPS_API_URL;
     let dbSuccess = false;
@@ -67,7 +78,7 @@ const Contact = ({ settings, products }) => {
       setSuccess("Thank you! Your inquiry has been submitted. Our team will contact you soon.");
       setForm({ name: "", phone: "", productInterest: "", quantityRequired: "", message: "" });
     } else {
-      setError("Sorry, we could not submit your inquiry. Please try again or contact us directly.");
+      setFailed(true);
     }
 
     setLoading(false);
@@ -169,9 +180,18 @@ const Contact = ({ settings, products }) => {
                 </div>
               )}
 
-              {error && (
-                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 font-semibold">
-                  {error}
+              {failed && (
+                <div role="alert" className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800">
+                  <p className="font-semibold">Sorry, we could not submit your inquiry online.</p>
+                  <p className="mt-1 text-sm">Send it on WhatsApp instead: your details are already filled in.</p>
+                  <a
+                    href={whatsappHref(settings.whatsapp, inquiryText(form))}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1F7A3A] text-white font-bold hover:bg-[#0F5132]"
+                  >
+                    <MessageCircle size={18} /> Send on WhatsApp
+                  </a>
                 </div>
               )}
 
@@ -186,45 +206,38 @@ const Contact = ({ settings, products }) => {
               <h2 className="text-2xl font-bold mb-8">Contact Information</h2>
 
               <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <Phone className="text-green-300" size={24} />
+                {[
+                  { Icon: Phone, label: "Call Us", value: settings.phone, href: telHref(settings.phone) },
+                  {
+                    Icon: MessageCircle,
+                    label: "WhatsApp",
+                    value: settings.whatsapp,
+                    href: whatsappHref(settings.whatsapp, `Hi ${settings.companyName}, I have an inquiry.`),
+                  },
+                  { Icon: Mail, label: "Email", value: settings.adminEmail, href: `mailto:${settings.adminEmail}` },
+                  { Icon: MapPin, label: "Office Address", value: settings.address },
+                ].map(({ Icon, label, value, href }) => (
+                  <div key={label} className="flex gap-4">
+                    <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                      <Icon className="text-green-300" size={24} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-green-200 text-sm font-semibold mb-1">{label}</p>
+                      {href ? (
+                        <a
+                          href={href}
+                          target={href.startsWith("http") ? "_blank" : undefined}
+                          rel="noreferrer"
+                          className="font-bold text-lg break-words hover:text-green-200 underline-offset-4 hover:underline"
+                        >
+                          {value}
+                        </a>
+                      ) : (
+                        <p className="font-bold leading-relaxed">{value}</p>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-green-200 text-sm font-semibold mb-1">Call Us</p>
-                    <p className="font-bold text-lg">{settings?.phone || "+91 98765 43210"}</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <MessageCircle className="text-green-300" size={24} />
-                  </div>
-                  <div>
-                    <p className="text-green-200 text-sm font-semibold mb-1">WhatsApp</p>
-                    <p className="font-bold text-lg">{settings?.whatsapp || "+91 98765 43210"}</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <Mail className="text-green-300" size={24} />
-                  </div>
-                  <div>
-                    <p className="text-green-200 text-sm font-semibold mb-1">Email</p>
-                    <p className="font-bold">{settings?.adminEmail || "sales@arviedibles.com"}</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <MapPin className="text-green-300" size={24} />
-                  </div>
-                  <div>
-                    <p className="text-green-200 text-sm font-semibold mb-1">Office Address</p>
-                    <p className="font-bold leading-relaxed">{settings?.address || "Industrial Estate, Hyderabad, Telangana, India"}</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
